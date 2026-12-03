@@ -1,0 +1,23 @@
+all_users = []
+
+def home():
+    print("Thank you for playing yay game please choose one of the following options")
+    
+
+    while True:
+        try:
+            user_input = int(input("Please select 1 to sign in to an existing profile\n 2 to create a new profile \n 3 to exit "))
+            if 1<= user_input <= 3:
+                break
+            else:
+                user_input = int(input("Please enter a valid input between 1 and 3."))
+        except ValueError:
+            print("Please enter a valid input between 1 and 3.")
+
+    if user_input == 1:
+        
+        log_in()
+    elif user_input == 2:
+        add_user()
+    elif user_input == 3:
+        print("Please come play again soon!")
