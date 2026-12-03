@@ -1,0 +1,21 @@
+def log_in(user_name=None):
+    print("Log in has been chosen")
+    if user_name in all_users:
+        print(f"Currently signed in as: {user_name} \n please enjoy your game!")
+        return user_name
+    
+    valid = False
+
+    while valid == False:
+        user_input = input("Please input user name.").strip().upper()
+        if user_input in all_users:
+            user_name = user_input
+            print(f"Currently signed in as: {user_name} \n please enjoy your game!")
+            valid = True
+            return user_name
+        else:
+            user_input = input("user name not found press 1 generate a new user or anything else to try again")
+            
+        
+        if user_input == "1":
+            return add_user()
