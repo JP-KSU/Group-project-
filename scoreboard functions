@@ -1,1 +1,36 @@
+#Update as needed 
+
+# Check if we need to change some stuff. 
+
+#Best team there is! 
+
+
+def score_update(score, points):     #returns score
+    score = score + points
+    return score 
+
+def show_scoreboard(player1, player2):   # if need more players we can add more, but I say two is sufficent.
+    print("SCOREBOARD!!!")
+    print(f"1st Player:{player1}")
+    print(f"2nd player: {player2}")
+
+
+def update_highscore(score, highscore): 
+    if score > highscore:
+        highscore = score 
+
+    return highscore
+
+
+def show_highscore(highscore):
+    print(f"Your High score is: {highscore} ")
+
+
+show_scoreboard()
+
+score_update()
+
+show_highscore()
+
+update_highscore()
 
