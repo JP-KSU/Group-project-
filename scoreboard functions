@@ -5,28 +5,45 @@
 #Best team there is! 
 
 
-def score_update(score, points):     #returns score
-    score = score + points
-    return score 
+#Update as needed 
+scoreboard = []
 
-def show_scoreboard(player1, player2):   # if we need more players more can be added, but I say two is sufficent.
+highscore = []
+
+
+def score_update(username, points):     #returns score
+    if username not in scoreboard:
+        scoreboard[username] = 0 
+
+    scoreboard[username] = scoreboard[username] + points
+
+    return scoreboard[username]
+
+def show_scoreboard():   # if need more players we can add more, but I say two is sufficent.
     print("SCOREBOARD!!!")
-    print(f"1st Player:{player1}")
-    print(f"2nd player: {player2}")
+
+    for username in scoreboard:
+        print(f"{username} {scoreboard[username]}")
 
 
-def update_highscore(score, highscore): 
-    if score > highscore:
-        highscore = score 
+def update_highscore(user_name, score): 
+    if user_name not in highscore:
+        highscore[user_name] = 0
+    
+    if score > highscore[user_name]:
+        highscore[user_name]= score 
 
-    return highscore
+    return highscore[user_name]
 
 
-def show_highscore(highscore):
-    print(f"Your High score is: {highscore} ")
+def show_highscore():
+    print(f"Your High score! ")
+
+    for username in highscore:
+        print(f"{username} {highscore[username]}")
 
 
-show_scoreboard()
+show_scoreboard()  
 
 score_update()
 
