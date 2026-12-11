@@ -1,0 +1,46 @@
+#Help from TA Jacob
+#Update as needed 
+scoreboard = {}
+highscore = {}
+scores_file = "scores.txt"
+def load_scores():
+    try:
+        with open(scores_file, "r") as file:
+            for line in file:
+                
+def save_scores():
+    with open(score_file, "w") as file:
+        for name in scoreboard:
+            file.write(name)
+def score_update(username, points):     #returns score
+    if username not in scoreboard:
+        scoreboard[username] = 0 
+
+    scoreboard[username] = scoreboard[username] + points
+
+    return scoreboard[username]
+
+def show_scoreboard():   # if need more players we can add more, but I say two is sufficent.
+    print("SCOREBOARD!!!")
+
+    for username in scoreboard:
+        print(f"{username} {scoreboard[username]}")
+
+
+def update_highscore(user_name, score): 
+    if user_name not in highscore:
+        highscore[user_name] = 0
+    
+    if score > highscore[user_name]:
+        highscore[user_name]= score 
+        print(f"new high score {user_name} and scored {score}")
+    return highscore[user_name]
+
+
+def show_highscore():
+    print(f"Your High score! ")
+
+    for username in highscore:
+        print(f"{username} {highscore[username]}")
+
+#This code isn'y finished yet. Still Working and updating. 
