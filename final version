@@ -1,0 +1,248 @@
+import random
+
+
+file_name = "users.txt"
+other_file = "score.txt"
+
+
+def load_score():
+    scores = {}
+    try:
+        with open(other_file, "r") as file:
+            for line in file:
+                if":" in line:
+                    name, score = line.strip().split(":", 1)
+                    scores[name] = int(score)
+        return scores
+
+    except FileNotFoundError:
+        print("user.txt file not found a new one will be created")
+        return {}
+
+def save_score(user_name, score):
+    with open(other_file, "a") as file:
+        file.write(f"{user_name}:{score}\n")
+        
+
+
+def load_users():
+    try:
+        with open(file_name, "r") as file:
+            return [line.strip() for line in file if line.strip()]
+
+    except FileNotFoundError:
+        print("user.txt file not found a new one will be created")
+        return []
+        
+def save_users(user_name):
+    with open(file_name, "a") as file:
+        file.write(user_name + "\n")
+        
+
+all_users = load_users()
+scoreboard = {}
+highscore = {}
+
+qna = {
+    "1":{"question":"What is the Capital of Peru?", "answer":"LIMA", "hint":"It starts with the letter L"},
+    "2":{"question":"What team won Valorant Champions Shanghai 2026?", "answer":"LOUD", "hint":"They are from Brazil"},
+    "3":{"question":"What is the Capital of Japan?", "answer":"TOKYO", "hint":"The city is in the general center of japan"},
+    "4":{"question":"Who painted the Mona Lisa?", "answer":"LEONARDO DA VINCI", "hint":"He also painted the Salvator Mundi"},
+    "5":{"question":"What is the currency of japan?", "answer":"YEN", "hint":"it is not yuan"},
+    "6":{"question":"What is the largest mammal in the world?", "answer":"BLUE WHALE", "hint":"the animal lives in the ocean"},
+    "7":{"question":"How many strings does a guitar have?", "answer":"SIX", "hint":"it is less than EIGHT"},
+    "8":{"question":"Who won The Finals Grand Major 2026?", "answer":"NIGHTMARE", "hint":"#FEARTHE____"},
+    "9":{"question":"What language has the most native speakers worldwide?", "answer":"MANDARIN", "hint":"It is an asian language"},
+    "10":{"question":"Which Sport uses a shuttlecock?", "answer":"BADMINTON", "hint":"it is a not very mainstream sport"},
+    "11":{"question":"Longest River in the world?", "answer":"NILE RIVER", "hint":"it is located in egypt"},
+    "12":{"question":"Which Plant is known as the Red Planet?", "answer":"MARS", "hint":"this is the first planet planned to colonize"},
+    "13":{"question":"Which team won the 2026 NBA Finals?", "answer":"NEW YORK KNICKS", "hint":"they are located in new york"},
+    "14":{"question":"Who is the only MLB Player in the 50-50 club?", "answer":"SHOHEI OHTANI", "hint":"They play for the dodgers"},
+    "15":{"question":"What gas to plants take in to make food?", "answer":"CARBON DIOXIDE", "hint":"they take this in and then return oxygen"},
+    "16":{"question":"What is the capitol of Canada?", "answer":"OTTAWA", "hint":"it is not Ontario"},
+    "17":{"question":"What is the only country that the seperation of church and state is not applicable?", "answer":"VATICAN CITY", "hint":"It is located in Europe"},
+    "18":{"question":"What is the largest ocean in the world?", "answer":"PACIFIC OCEAN", "hint":"It is not the atlantic ocean"},
+    "19":{"question":"In Soccer how many players are on the field at a time", "answer":"ELEVEN", "hint":"It is less than THIRTEEN"},
+    "20":{"question":"What is the hardest natural substance on earth?", "answer":"DIAMOND", "hint":"Married couples wear this on their ring finger"},
+    "21":{"question":"How many ounces are in a pound?", "answer":"SIXTEEN", "hint":"it is not TWELVE or EIGHT"},
+    "22":{"question": "What is the capital of Italy?", "answer": "ROME", "hint":"it is not Sicily"},
+    "23":{"question": "How many legs does a spider have?", "answer": "EIGHT", "hint":"It is an even number"},
+    "24":{"question": "What planet is closest to the Sun?", "answer": "MERCURY", "hint":"It is also a Element on the periodic table"},
+    "25":{"question": "What is the capital of Egypt?", "answer": "CAIRO", "hint":"it rhymes with spyro"},
+    "26":{"question": "How many chambers are in the human heart?", "answer": "FOUR", "hint":"it is an even number"},
+    "27":{"question": "What is the largest country by land area?", "answer": "RUSSIA", "hint":"It is not china"},
+    "28":{"question": "What is the chemical symbol for sodium?", "answer": "NA", "hint":"na im good no hint for you"},
+    "29":{"question": "What is the capital of Germany?", "answer": "BERLIN", "hint":"They had a wall in the city that got taken down a long time ago"},
+    "30":{"question": "Who was the first person to walk on the Moon?", "answer": "NEIL ARMSTRONG", "hint":"his first name and last initial backwards is ALIEN"},
+    "31":{"question": "What is the main ingredient in guacamole?", "answer": "AVOCADO", "hint":"its green and has a big pit"},
+}
+#dictionary has all questions answers and hints with each section being defined by a number in a nested dictionary
+#call the number to get each question, answer, and hint
+
+def home():
+    while True:
+        print("Thank you for playing yay game please choose one of the following options")
+    
+
+        
+        try:
+            user_input = int(input("Please select 1 to sign in to an existing profile\n 2 to create a new profile \n 3 to exit "))
+            
+            if user_input == 1:
+                return log_in()
+            elif user_input == 2:
+                return add_user()
+            elif user_input == 3:
+                print("Please come play again soon!")
+                return None
+            else:
+                print("lease enter a valid input between 1 and 3")
+        
+        except ValueError:
+                print("Please enter a valid input between 1 and 3.")
+
+#home function for user to pick between signing in adding a user and exiting
+
+
+
+def add_user():
+    print("Add a new user has been chosen")
+ 
+    while True:
+
+        user_name = input("please input a valid user name!").strip().upper()
+        if not user_name:
+            print("user name cannot be empty")        
+        elif user_name in all_users:
+            user_input = input("user name found in list please choose a different one or select 1 to log in with that name").strip().upper()
+            if user_input == "1":
+                return log_in(user_name)
+        else:
+            save_users(user_name)
+            all_users.append(user_name)
+            print(f"user name: {user_name} has been added please enjoy playing!")
+            return user_name
+            
+#function for adding a new user
+
+def log_in(user_name=None):
+    print("Log in has been chosen")
+    if user_name in all_users:
+        print(f"Currently signed in as: {user_name} \n please enjoy your game!")
+        return user_name
+    
+    while True:
+        user_name = input("Please input user name.").strip().upper()
+        if user_name in all_users:
+            print(f"Currently signed in as: {user_name} \n please enjoy your game!")
+            return user_name
+        else:
+            user_input = input("user name not found press 1 generate a new user or anything else to try again")
+            if user_input == "1":
+                return add_user()
+
+#function for logging in
+
+def rannum():
+   return random.randint(1, 31)
+
+def ask_trivia(user_name, random_number): #run this 3 times 
+    
+    print(qna[f"{random_number}"]["question"])
+    guess = input("answer here: ").strip().upper()
+    answer = qna[f"{random_number}"]["answer"]
+    if answer == guess:
+        print("Correct Answer! 1000 points")
+        return 1000 #returns the score they gain
+    elif answer != guess.upper():
+        print("Incorrect answer, try again with a hint")
+        print((qna[f"{random_number}"]["hint"]))
+        guess = input("answer here: ").strip().upper()
+        if answer == guess:
+            print("Correct Answer! 500 points")
+            return 500 #returns the score they gain
+        else:
+            print("incorrect again, No points :(")
+            return 0 #returns the score they gain
+
+     #prints final score for the player that just played
+
+def combined(user_name): # combines all the functions into one to allow trivia to work
+
+    print(f"Welcome {user_name} to TRIVIA!")
+    print("If your first guess is correct you will recieve 1000 points")
+    print("If your first guess is incorrect you will recieve a hint")
+    print("If your second guess is correct you will recieve 500 points")
+    print("If your second guess is incorrect you will recieve 0 points")
+
+    picks = []
+    while len(picks) < 3:           # keep rolling until we have 3 different
+        number = rannum()
+        if number not in picks:
+            picks.append(number)
+    # runs the trivia game
+    total = 0
+    for number in picks:
+        total = total + ask_trivia(user_name, number)
+
+    print(f"{user_name} your score is {total}")
+
+    # this saves the data
+    score_update(user_name, total)
+    update_highscore(user_name, total)
+
+    show_scoreboard(user_name)
+    show_highscore(user_name)
+
+def score_update(user_name, points):     #returns score
+    if user_name not in scoreboard:
+        scoreboard[user_name] = 0 
+
+    scoreboard[user_name] = scoreboard[user_name] + points
+
+    return scoreboard[user_name]
+
+def show_scoreboard(user_name):   # if need more players we can add more, but I say two is sufficent.
+    print("SCOREBOARD!!!")
+
+    for user_name in scoreboard:
+        print(f"{user_name} {scoreboard[user_name]}")
+
+def update_highscore(user_name, score): 
+    if user_name not in highscore:
+        highscore[user_name] = 0
+    
+    if score > highscore[user_name]:
+        highscore[user_name]= score 
+        print(f"new high score {user_name} scored {score}")
+
+    return highscore[user_name]
+
+def show_highscore(user_name):
+    print(f"Your High score! ")
+
+    for user_name in highscore:
+        print(f"{user_name} {highscore[user_name]}")
+
+
+#main gameplay loop
+flag = True
+
+while flag == True:
+    user_name = home()
+    if user_name is None:
+        print("Thanks for playing!!!")
+        break
+    
+    combined(user_name)
+    
+    while True:
+        play_again = input("Would you like to play again Y/N?").strip().upper()
+        if play_again == "Y":
+            break
+        elif play_again == "N":
+            flag = False
+            print("Thanks for playing!!!")
+            break
+        else:
+            print("invalid input. Please enter Y or N")
